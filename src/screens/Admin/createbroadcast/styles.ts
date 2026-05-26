@@ -1,0 +1,95 @@
+import { StyleSheet } from 'react-native';
+
+import { Theme } from '../../../shared/theme';
+
+interface IProps {
+  currentTheme: Theme;
+  isCreate: boolean;
+  isList: boolean;
+}
+
+const createStyles = ({ currentTheme, isCreate, isList }: IProps) => {
+  return StyleSheet.create({
+    actionContainer: {
+      position: 'absolute',
+      right: 16,
+      top: 16,
+      alignItems: 'center',
+    },
+
+    mainProfileView: {
+      backgroundColor: currentTheme.colors.background,
+      margin: 16,
+      padding: 16,
+      borderRadius: 12,
+    },
+
+    profileImage: { height: 85, width: 85, borderRadius: 75 },
+
+    secondProfileView: { flex: 2.5 },
+
+    dotView: {
+      height: 8,
+      width: 8,
+      borderRadius: 15,
+      backgroundColor: currentTheme.colors.primary,
+    },
+
+    textVstack: { padding: 6 },
+
+    interestedButton: { flexDirection: 'row', alignItems: 'center' },
+
+    cardView: { paddingHorizontal: 16 },
+
+    contentContainer: {
+      padding: 16,
+    },
+
+    buttonRow: {
+      paddingHorizontal: 40,
+    },
+
+    inYouTab: {
+      backgroundColor: isCreate ? currentTheme.colors.secondary : currentTheme.colors.border,
+      height: 35,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderTopLeftRadius: 25,
+      borderBottomLeftRadius: 25,
+      borderWidth: isCreate ? 2 : 1,
+      borderColor: isCreate ? currentTheme.colors.primary : currentTheme.colors.border,
+    },
+
+    byMeTab: {
+      backgroundColor: isList ? currentTheme.colors.secondary : currentTheme.colors.border,
+      height: 35,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderTopRightRadius: 25,
+      borderBottomRightRadius: 25,
+      borderWidth: isList ? 2 : 1,
+      borderColor: isList ? currentTheme.colors.primary : currentTheme.colors.border,
+    },
+
+    button: {
+      width: 20,
+      height: 20,
+      borderRadius: 20,
+      backgroundColor: currentTheme.colors.background,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+
+    errorText: {
+      color: currentTheme.colors.error,
+      fontSize: 12,
+      marginTop: 4,
+    },
+
+    addButtonContainer: {
+      marginHorizontal: 16,
+    },
+  });
+};
+
+export default createStyles;

@@ -1,0 +1,29 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "src/assets/fonts/Nexa-ExtraLight.ttf",
+      "sha1": "ba5df050218d9c8da883d5553353388d402956f8"
+    },
+    {
+      "path": "src/assets/fonts/Nexa-Heavy.ttf",
+      "sha1": "fcc84c63a8d378d80a4389b55b7a960e7b91fb57"
+    },
+    {
+      "path": "src/assets/fonts/Nexa-Regular.ttf",
+      "sha1": "fab53a0445e1cb7fc28c54e36ac257cc29e667dd"
+    },
+    {
+      "path": "src/assets/fonts/PureVivah.ttf",
+      "sha1": "a985b97a8117d1e4fc20e7fed343dc2fc913b502"
+    },
+    {
+      "path": "src/assets/fonts/SegoeScript-Bold.ttf",
+      "sha1": "94a8e03390c5981d80d19bc00f472e888d576151"
+    },
+    {
+      "path": "src/assets/fonts/SegoeScript.ttf",
+      "sha1": "139da10ad3e487ac0f07fa7d7d05c455a972d8f4"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+diff --git a/node_modules/react-native-element-dropdown/src/components/MultiSelect/index.tsx b/node_modules/react-native-element-dropdown/src/components/MultiSelect/index.tsx
+index f76c4aa..169ce60 100644
+--- a/node_modules/react-native-element-dropdown/src/components/MultiSelect/index.tsx
++++ b/node_modules/react-native-element-dropdown/src/components/MultiSelect/index.tsx
+@@ -17,7 +17,6 @@ import {
+   Image,
+   Keyboard,
+   KeyboardEvent,
+-  Modal,
+   StyleSheet,
+   Text,
+   TouchableHighlight,
+@@ -25,7 +24,10 @@ import {
+   View,
+   ViewStyle,
+   StatusBar,
++  KeyboardAvoidingView,
++  Platform
+ } from 'react-native';
++import Modal from 'react-native-modal';
+ import { useDetectDevice } from '../../toolkits';
+ import { useDeviceOrientation } from '../../useDeviceOrientation';
+ import CInput from '../TextInput';
+@@ -605,105 +607,111 @@ const MultiSelectComponent = React.forwardRef<
+   );
+ 
+   const _renderModal = useCallback(() => {
+-    if (visible && position) {
+-      const { isFull, width, height, top, bottom, left } = position;
++    if (!visible || !position) return null;
++
++    const {
++      isFull,
++      width,
++      height,
++      top,
++      bottom,
++      left,
++    } = position;
++
++    const onAutoPosition = () => {
++      if (keyboardHeight > 0) {
++        return bottom < keyboardHeight + height;
++      }
++      return bottom < (search ? 150 : 100);
++    };
+ 
+-      const onAutoPosition = () => {
+-        if (keyboardHeight > 0) {
+-          return bottom < keyboardHeight + height;
+-        }
++    const isTopPosition =
++      dropdownPosition === 'auto'
++        ? onAutoPosition()
++        : dropdownPosition === 'top';
+ 
+-        return bottom < (search ? 150 : 100);
+-      };
++    let extendHeight = !isTopPosition ? top + height + 2 : bottom;
+ 
+-      if (width && top && bottom) {
+-        const styleVertical: ViewStyle = {
+-          left: left,
+-          maxHeight: maxHeight,
+-          minHeight: minHeight,
+-        };
+-        const isTopPosition =
+-          dropdownPosition === 'auto'
+-            ? onAutoPosition()
+-            : dropdownPosition === 'top';
+-
+-        let keyboardStyle: ViewStyle = {};
+-
+-        let extendHeight = !isTopPosition ? top : bottom;
+-        if (
+-          keyboardAvoiding &&
+-          keyboardHeight > 0 &&
+-          isTopPosition &&
+-          dropdownPosition === 'auto'
+-        ) {
+-          extendHeight = keyboardHeight;
+-        }
++    if (
++      keyboardAvoiding &&
++      keyboardHeight > 0 &&
++      isTopPosition &&
++      dropdownPosition === 'auto'
++    ) {
++      extendHeight = keyboardHeight;
++    }
+ 
+-        return (
+-          <Modal
+-            transparent
+-            statusBarTranslucent
+-            visible={visible}
+-            supportedOrientations={['landscape', 'portrait']}
+-            onRequestClose={showOrClose}
+-          >
+-            <TouchableWithoutFeedback onPress={showOrClose}>
+-              <View
+-                style={StyleSheet.flatten([
+-                  styles.flex1,
+-                  isFull && styleContainerVertical,
+-                  backgroundColor && { backgroundColor: backgroundColor },
+-                  keyboardStyle,
+-                ])}
+-              >
+-                <View
+-                  style={StyleSheet.flatten([
+-                    styles.flex1,
+-                    !isTopPosition
+-                      ? { paddingTop: extendHeight }
+-                      : {
+-                          justifyContent: 'flex-end',
+-                          paddingBottom: extendHeight,
+-                        },
+-                    isFull && styles.fullScreen,
+-                  ])}
+-                >
+-                  <View
+-                    style={StyleSheet.flatten([
+-                      styles.container,
+-                      isFull ? styleHorizontal : styleVertical,
+-                      {
+-                        width,
+-                      },
+-                      containerStyle,
+-                    ])}
+-                  >
+-                    {_renderList(isTopPosition)}
+-                  </View>
+-                </View>
+-              </View>
+-            </TouchableWithoutFeedback>
+-          </Modal>
+-        );
+-      }
+-      return null;
++    const modalStyle: ViewStyle = {
++      margin: 0,
++      justifyContent: 'center',
++    };
++
++    if (!isTopPosition) {
++      modalStyle.paddingTop = extendHeight;
++    } else if (Platform.OS === 'android' && Platform.Version >= 35){
++      modalStyle.paddingBottom = 200;
++      modalStyle.justifyContent = 'center'
+     }
+-    return null;
++
++    return (
++      <Modal
++        isVisible={visible}
++        onBackdropPress={showOrClose}
++        onBackButtonPress={showOrClose}
++        animationIn="fadeIn"
++        animationOut="fadeOut"
++        animationInTiming={300}
++        animationOutTiming={300}
++        backdropOpacity={0.1}
++        statusBarTranslucent
++        deviceHeight={H}
++        onModalHide={() => {
++          if (onBlur) onBlur();
++        }}
++        onModalShow={() => {
++          if (onFocus) onFocus();
++        }}
++        style={modalStyle}
++        hideModalContentWhileAnimating
++        propagateSwipe
++      >
++        <KeyboardAvoidingView
++          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
++          style={{ flex: 1,justifyContent:'center' }}
++        >
++          <View
++            style={[
++              styles.container,
++              isFull ? styleHorizontal : { width, left },
++              {
++                maxHeight,
++                minHeight,
++              },
++              containerStyle,
++              isFull && styles.fullScreen,
++            ]}
++          >
++            {_renderList(isTopPosition)}
++          </View>
++        </KeyboardAvoidingView>
++      </Modal>
++    );
+   }, [
+     visible,
+-    search,
+     position,
+     keyboardHeight,
++    search,
+     maxHeight,
+     minHeight,
+     dropdownPosition,
+     keyboardAvoiding,
+     showOrClose,
+-    styleContainerVertical,
+-    backgroundColor,
+-    containerStyle,
+     styleHorizontal,
++    containerStyle,
+     _renderList,
++    H,
++    onBlur,
++    onFocus,
+   ]);
+ 
+   const unSelect = (item: any) => {
